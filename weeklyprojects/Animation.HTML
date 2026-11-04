@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation code</title>
+    <style>
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        .box {
+            width: 200px;
+            height: 200px;
+            background-color: rgb(8, 53, 68);
+            border: 2px solid #b32a2a;
+            position: relative;
+            animation: move 2s ;
+            animation-name: rightmove;
+            animation-duration: 2s;
+            animation-iteration-count: infinite;
+            animation-direction:reverse;
+            animation-timing-function: linear;
+            animation-delay: 1s;
+        }
+        @keyframes rightmove {
+        from{
+            top: 0;
+            left: 0;
+        } 
+        to{
+            top: 100px;
+            left: 100px;
+        }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <h2></h2>
+    </div>
+    
+</body>
+</html>

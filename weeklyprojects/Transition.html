@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transition code </title>
+    <style>
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        .box {
+            width: 200px;
+            height: 200px;
+            background-color: rgb(8, 53, 68);
+            border: 2px solid #b32a2a;
+            position: relative;
+            transition: all 2s ease-in-out;
+        }
+        .box:hover {
+          transform-property: width;
+          transform-duration: 1s;
+          transform-timing-function: linear;   
+          width: 400px;
+          height: 400px;
+        }
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box"></div>
+    </div>
+</body>
+</html>

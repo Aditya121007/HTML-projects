@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transform code</title>
+    <style>
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        .box {
+            width: 200px;
+            height: 200px;
+            margin: auto;
+            background-color: rgb(8, 53, 68);
+            border: 2px solid #b32a2a;
+            position: relative;
+        
+        }
+        .box:hover {
+          transform: rotate(180deg);
+          transition: all 1s linear;
+          transform:scale(1.5); 
+          transform: rotate(-360deg);
+        }
+        </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box"></div>
+</body>
+</html>
