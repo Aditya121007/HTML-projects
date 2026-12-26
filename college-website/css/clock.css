@@ -1,0 +1,874 @@
+root {
+  --bg: #0b0e14;
+  --bg-radial: radial-gradient(circle at 50% 0%, #182030 0%, #0b0e14 68%);
+  --surface: #131823;
+  --surface-elevated: #1a2130;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f3f6fc;
+  --text-muted: #8b95a8;
+  --accent: #f59e0b;
+  --accent-glow: rgba(245, 158, 11, 0.28);
+  --accent-2: #38bdf8;
+  --danger: #f43f5e;
+  --success: #10b981;
+
+  /* Watch Case & Dial */
+  --bezel-outer: linear-gradient(145deg, #2b3240, #0f131b);
+  --bezel-ring: #1f2633;
+  --dial-bg: radial-gradient(circle at 50% 35%, #19202e 0%, #0d1118 75%);
+  --tick-major: #e5e9f2;
+  --tick-minor: rgba(229, 233, 242, 0.28);
+  --hand-hour: #f3f6fc;
+  --hand-minute: #dbe3f0;
+  --hand-second: #f59e0b;
+  --shadow-watch: 0 28px 65px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="light"] {
+  --bg: #eef2f7;
+  --bg-radial: radial-gradient(circle at 50% 0%, #ffffff 0%, #e4eaf2 72%);
+  --surface: #ffffff;
+  --surface-elevated: #f3f6fa;
+  --border: rgba(15, 23, 42, 0.09);
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --accent: #d97706;
+  --accent-glow: rgba(217, 119, 6, 0.22);
+  --accent-2: #0284c7;
+  --danger: #e11d48;
+  --success: #059669;
+
+  --bezel-outer: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+  --bezel-ring: #f8fafc;
+  --dial-bg: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 80%);
+  --tick-major: #0f172a;
+  --tick-minor: rgba(15, 23, 42, 0.25);
+  --hand-hour: #0f172a;
+  --hand-minute: #334155;
+  --hand-second: #d97706;
+  --shadow-watch: 0 24px 50px rgba(15, 23, 42, 0.16), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  background-image: var(--bg-radial);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1020px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.brand-title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.icon-btn[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: rgba(245, 158, 11, 0.45);
+  background: var(--surface-elevated);
+}
+
+/* Tabs */
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px;
+  border-radius: 14px;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--surface-elevated);
+  color: var(--accent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* Main Grid */
+.watch-stage {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* Watch Case & Pushers */
+.watch-case-wrap {
+  position: relative;
+  width: 360px;
+  height: 360px;
+  margin: 18px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.watch-lugs {
+  position: absolute;
+  width: 152px;
+  height: 36px;
+  background: var(--bezel-outer);
+  border: 1px solid var(--border);
+  z-index: 0;
+}
+
+.watch-lugs-top {
+  top: -18px;
+  border-radius: 14px 14px 0 0;
+}
+
+.watch-lugs-bottom {
+  bottom: -18px;
+  border-radius: 0 0 14px 14px;
+}
+
+.crown {
+  position: absolute;
+  right: -12px;
+  width: 14px;
+  height: 38px;
+  border-radius: 4px 6px 6px 4px;
+  background: var(--bezel-outer);
+  border: 1px solid var(--border);
+  z-index: 0;
+}
+
+.pusher {
+  position: absolute;
+  right: 12px;
+  width: 24px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bezel-outer);
+  cursor: pointer;
+  z-index: 0;
+  transition: transform 0.12s ease;
+}
+
+.pusher-top {
+  top: 64px;
+  transform: rotate(32deg);
+}
+
+.pusher-top:active {
+  transform: rotate(32deg) translateX(-3px);
+}
+
+.pusher-bottom {
+  bottom: 64px;
+  transform: rotate(-32deg);
+}
+
+.pusher-bottom:active {
+  transform: rotate(-32deg) translateX(-3px);
+}
+
+.watch-bezel {
+  position: relative;
+  width: 356px;
+  height: 356px;
+  border-radius: 50%;
+  background: var(--bezel-outer);
+  padding: 18px;
+  box-shadow: var(--shadow-watch);
+  border: 1px solid var(--border);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.progress-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 4;
+}
+
+.progress-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1055.58;
+  stroke-dashoffset: 1055.58;
+  transition: stroke 0.25s ease;
+}
+
+.watch-dial {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--dial-bg);
+  border: 2px solid var(--bezel-ring);
+  box-shadow: inset 0 8px 24px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* Dial Ticks & Numerals */
+.dial-ticks {
+  position: absolute;
+  inset: 0;
+}
+
+.tick {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 1.5px;
+  height: 7px;
+  margin-left: -0.75px;
+  background: var(--tick-minor);
+  transform-origin: 50% 152px;
+  border-radius: 2px;
+}
+
+.tick.major {
+  width: 2.5px;
+  height: 14px;
+  margin-left: -1.25px;
+  background: var(--tick-major);
+}
+
+.tick-num {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+
+.dial-brand {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.dial-logo {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--text);
+}
+
+.dial-mode-tag {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.date-window {
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.date-num {
+  color: var(--text);
+}
+
+/* Sub-dial at 6 o'clock */
+.subdial {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subdial-label {
+  position: absolute;
+  bottom: 12px;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.subdial-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 2px;
+  height: 26px;
+  margin-left: -1px;
+  background: var(--accent-2);
+  border-radius: 2px;
+  transform-origin: bottom center;
+}
+
+.subdial-cap {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  z-index: 2;
+}
+
+/* Main Hands */
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.hand-hour {
+  width: 6px;
+  height: 82px;
+  margin-left: -3px;
+  background: var(--hand-hour);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+}
+
+.hand-minute {
+  width: 4px;
+  height: 118px;
+  margin-left: -2px;
+  background: var(--hand-minute);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  z-index: 4;
+}
+
+.hand-second {
+  width: 2px;
+  height: 136px;
+  margin-left: -1px;
+  background: var(--hand-second);
+  z-index: 5;
+}
+
+.hand-second::after {
+  content: "";
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  width: 2px;
+  height: 24px;
+  margin-left: -1px;
+  background: var(--hand-second);
+}
+
+.center-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  z-index: 6;
+}
+
+/* Control Panel */
+.control-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  min-height: 396px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+.panel-view {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+}
+
+.panel-view.active {
+  display: flex;
+}
+
+.readout-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.readout-card.compact {
+  padding: 14px 18px;
+}
+
+.readout-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.digital-display {
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.digital-display .ms {
+  font-size: 0.6em;
+  color: var(--accent);
+}
+
+.readout-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.ampm-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.ampm-badge.hidden {
+  display: none;
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0b0e14;
+}
+
+.btn-primary.running {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--text);
+}
+
+/* Laps */
+.laps-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-elevated);
+  max-height: 200px;
+}
+
+.laps-header {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr;
+  padding: 10px 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.laps-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.lap-item {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr;
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--border);
+}
+
+.lap-item:last-child {
+  border-bottom: none;
+}
+
+.lap-item.fastest {
+  color: var(--success);
+}
+
+.lap-item.slowest {
+  color: var(--danger);
+}
+
+.laps-empty {
+  padding: 24px 14px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Timer Presets & Inputs */
+.preset-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip-btn:hover,
+.chip-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.timer-inputs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.timer-inputs.locked {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.time-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-field span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.time-field input {
+  width: 68px;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.colon {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-top: 16px;
+}
+
+/* World Clock */
+.world-hint {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.world-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 290px;
+}
+
+.world-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.12s ease;
+}
+
+.world-item:hover {
+  border-color: var(--accent);
+}
+
+.world-item.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.world-city {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.world-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.world-time {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Timer Complete Flash */
+.watch-bezel.alarm-ringing {
+  animation: pulseAlarm 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseAlarm {
+  from {
+    box-shadow: 0 0 0 0 var(--accent-glow), var(--shadow-watch);
+  }
+  to {
+    box-shadow: 0 0 38px 10px rgba(244, 63, 94, 0.45), var(--shadow-watch);
+  }
+}
+
+/* Responsive */
+@media (max-width: 840px) {
+  .watch-stage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .watch-case-wrap {
+    transform: scale(0.92);
+    margin: 4px auto;
+  }
+
+  .control-panel {
+    min-height: auto;
+  }
+}

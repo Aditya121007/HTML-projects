@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClockWatch — Precision Chronograph &amp; Timepiece</title>
+  <link rel="stylesheet" href="../college-website/css/clock.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">CLOCKWATCH</h1>
+          <p class="brand-sub">PRECISION CHRONOGRAPH</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="soundToggle" class="icon-btn" type="button" aria-pressed="true" title="Toggle Chime &amp; Click Sounds">
+          <span class="btn-label">Sound: On</span>
+        </button>
+        <button id="formatToggle" class="icon-btn" type="button" aria-pressed="false" title="Toggle 12h / 24h Format">
+            <span class="btn-label">24H</span>
+        </button>
+        <button id="sweepToggle" class="icon-btn" type="button" aria-pressed="true" title="Toggle Smooth Sweep vs Quartz Tick">
+          <span class="btn-label">Sweep</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <span class="btn-label" id="themeLabel">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Navigation Tabs -->
+    <nav class="mode-tabs" role="tablist" aria-label="ClockWatch Modes">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-mode="clock" id="tab-clock">Clock</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="stopwatch" id="tab-stopwatch">Stopwatch</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="timer" id="tab-timer">Timer</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="world" id="tab-world">World</button>
+    </nav>
+
+    <!-- Main Watch Workspace -->
+    <main class="watch-stage">
+      <!-- Left / Center: Analog Chronograph Watch Bezel -->
+      <section class="watch-case-wrap" aria-label="Watch Dial">
+        <div class="watch-lugs watch-lugs-top" aria-hidden="true"></div>
+        <div class="watch-lugs watch-lugs-bottom" aria-hidden="true"></div>
+
+        <!-- Crown & Chronograph Pushers -->
+        <button class="pusher pusher-top" id="pusherTop" type="button" title="Start / Pause (Stopwatch or Timer)" aria-label="Top Chronograph Pusher"></button>
+        <div class="crown" aria-hidden="true"></div>
+        <button class="pusher pusher-bottom" id="pusherBottom" type="button" title="Lap / Reset" aria-label="Bottom Chronograph Pusher"></button>
+
+        <div class="watch-bezel">
+          <!-- Progress Ring for Timer / Seconds -->
+          <svg class="progress-ring" viewBox="0 0 360 360" aria-hidden="true">
+            <circle class="progress-track" cx="180" cy="180" r="168" />
+            <circle class="progress-arc" id="progressArc" cx="180" cy="180" r="168" />
+          </svg>
+
+          <div class="watch-dial" id="watchDial">
+            <!-- Dynamic Tick Marks injected by JS -->
+            <div class="dial-ticks" id="dialTicks" aria-hidden="true"></div>
+
+            <!-- Brand & Mode Badge on Dial -->
+            <div class="dial-brand">
+              <span class="dial-logo">CHRONO·01</span>
+              <span class="dial-mode-tag" id="dialModeTag">LOCAL TIME</span>
+            </div>
+
+            <!-- Date Window at 3 o'clock / Bottom Sub-readout -->
+            <div class="date-window" id="dateWindow" title="Current Date">
+              <span id="dateDay">FRI</span>
+              <span class="date-num" id="dateNum">18</span>
+            </div>
+
+            <!-- Sub-dial (Seconds / Milliseconds indicator) -->
+            <div class="subdial" aria-hidden="true">
+              <div class="subdial-label" id="subdialLabel">60s</div>
+              <div class="subdial-hand" id="subdialHand"></div>
+              <div class="subdial-cap"></div>
+            </div>
+
+            <!-- Analog Hands -->
+            <div class="hand hand-hour" id="hourHand"></div>
+            <div class="hand hand-minute" id="minuteHand"></div>
+            <div class="hand hand-second" id="secondHand"></div>
+            <div class="center-pin"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Digital Readout & Interactive Controls -->
+      <section class="control-panel">
+        <!-- CLOCK PANEL -->
+        <div class="panel-view active" id="panel-clock" role="tabpanel" aria-labelledby="tab-clock">
+          <div class="readout-card">
+            <span class="readout-eyebrow" id="clockTimezone">LOCAL TIME</span>
+            <div class="digital-display" id="clockDigital">00:00:00</div>
+            <div class="readout-meta">
+              <span id="clockAmPm" class="ampm-badge">AM</span>
+              <span id="clockFullDate">Friday, December 18, 2026</span>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="stat-box">
+              <span class="stat-label">Day of Year</span>
+              <strong class="stat-value" id="dayOfYear">--</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Week</span>
+              <strong class="stat-value" id="weekOfYear">--</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">UTC Offset</span>
+              <strong class="stat-value" id="utcOffset">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- STOPWATCH PANEL -->
+        <div class="panel-view" id="panel-stopwatch" role="tabpanel" aria-labelledby="tab-stopwatch">
+          <div class="readout-card">
+            <span class="readout-eyebrow">CHRONOGRAPH STOPWATCH</span>
+            <div class="digital-display mono-lg" id="swDisplay">
+              00:00.<span class="ms">00</span>
+            </div>
+            <div class="readout-meta">
+              <span id="swStatus">READY</span>
+              <span id="swLapCount">0 LAPS</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="swStartBtn" class="btn btn-primary" type="button">Start</button>
+            <button id="swLapBtn" class="btn btn-secondary" type="button" disabled>Lap</button>
+            <button id="swResetBtn" class="btn btn-ghost" type="button" disabled>Reset</button>
+          </div>
+
+          <div class="laps-container">
+            <div class="laps-header">
+              <span>Lap</span>
+              <span>Split</span>
+              <span>Total</span>
+            </div>
+            <ul class="laps-list" id="lapsList" aria-live="polite">
+              <li class="laps-empty">Press Start, then Lap to record splits.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TIMER PANEL -->
+        <div class="panel-view" id="panel-timer" role="tabpanel" aria-labelledby="tab-timer">
+          <div class="readout-card">
+            <span class="readout-eyebrow">COUNTDOWN TIMER</span>
+            <div class="digital-display mono-lg" id="timerDisplay">05:00</div>
+            <div class="readout-meta">
+              <span id="timerStatus">STANDBY</span>
+              <span id="timerEndAt"></span>
+            </div>
+          </div>
+
+          <div class="preset-row" aria-label="Timer Presets">
+            <button class="chip-btn" type="button" data-seconds="60">1m</button>
+            <button class="chip-btn active" type="button" data-seconds="300">5m</button>
+            <button class="chip-btn" type="button" data-seconds="600">10m</button>
+            <button class="chip-btn" type="button" data-seconds="1500">25m</button>
+            <button class="chip-btn" type="button" data-seconds="3600">1h</button>
+          </div>
+
+          <div class="timer-inputs" id="timerInputs">
+            <label class="time-field">
+              <span>HR</span>
+              <input id="inputHours" type="number" min="0" max="23" value="0" />
+            </label>
+            <span class="colon">:</span>
+            <label class="time-field">
+              <span>MIN</span>
+              <input id="inputMinutes" type="number" min="0" max="59" value="5" />
+            </label>
+            <span class="colon">:</span>
+            <label class="time-field">
+              <span>SEC</span>
+              <input id="inputSeconds" type="number" min="0" max="59" value="0" />
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button id="timerStartBtn" class="btn btn-primary" type="button">Start</button>
+            <button id="timerResetBtn" class="btn btn-ghost" type="button">Reset</button>
+          </div>
+        </div>
+
+        <!-- WORLD CLOCK PANEL -->
+        <div class="panel-view" id="panel-world" role="tabpanel" aria-labelledby="tab-world">
+          <div class="readout-card compact">
+            <span class="readout-eyebrow">GLOBAL TIMEZONES</span>
+            <p class="world-hint">Click any city to preview its time on the watch dial.</p>
+          </div>
+          <ul class="world-list" id="worldList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
